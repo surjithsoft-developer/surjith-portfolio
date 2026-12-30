@@ -1,0 +1,773 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  background: #050713;
+  color: #fff;
+  font-family: "DM Sans", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.portfolio {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  overflow: clip;
+  background: #050713;
+}
+
+/* =========================================
+   THREE.JS BACKGROUND
+========================================= */
+
+.background-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.space-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.space-scene canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+}
+
+/* =========================================
+   CONTENT LAYER
+========================================= */
+
+.hero,
+.about-section,
+.projects-section,
+.skills-section {
+  position: relative;
+  z-index: 1;
+}
+
+.hero,
+.about-section {
+  pointer-events: none;
+}
+
+.hero > *,
+.about-section > * {
+  pointer-events: auto;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px 7%;
+  background: transparent;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.navbar > * {
+  pointer-events: auto;
+}
+
+.logo {
+  color: #8caeff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: #a9aec2;
+  font-size: 13px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #fff;
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #c4c9d9;
+  font-size: 11px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #53e6a4;
+  box-shadow: 0 0 12px #53e6a4;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(700px, 100%);
+  margin: auto 0;
+  padding: 70px 0;
+  pointer-events: none;
+}
+
+.hero-content > * {
+  pointer-events: auto;
+}
+
+.hero-label {
+  margin-bottom: 24px;
+  color: #8caeff;
+  font-size: 12px;
+  letter-spacing: 5px;
+}
+
+.hero h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  background: linear-gradient(100deg, #8caeff, #b68cff, #e1a4ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-description {
+  max-width: 480px;
+  margin-top: 26px;
+  color: #a6abc0;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 23px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.primary-button {
+  background: #769cff;
+  color: #080d1d;
+}
+
+.primary-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px #769cff55;
+}
+
+.secondary-button {
+  border: 1px solid #ffffff35;
+  color: #fff;
+}
+
+.secondary-button:hover {
+  background: #ffffff12;
+  border-color: #8caeff;
+}
+
+.hero-actions a {
+  display: inline-block;
+  transform-origin: center;
+  transition:
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+/* =========================================
+   HERO FOOTER
+========================================= */
+
+.scroll-indicator {
+  position: absolute;
+  z-index: 2;
+  bottom: 90px;
+  left: 7%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #858ba4;
+  font-size: 10px;
+  letter-spacing: 3px;
+  pointer-events: none;
+}
+
+.scroll-indicator > * {
+  pointer-events: auto;
+}
+
+.scroll-indicator span {
+  width: 35px;
+  height: 1px;
+  background: #8caeff;
+  animation: scrollPulse 2s infinite ease-in-out;
+}
+
+.hero-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  color: #686e85;
+  font-size: 9px;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+.hero-footer > * {
+  pointer-events: auto;
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    transform: scaleX(0.5);
+    transform-origin: left;
+  }
+
+  50% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-section {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background: transparent;
+}
+
+/* =========================================
+   SKILL LOGOS - THREE.JS HTML ELEMENTS
+========================================= */
+
+.skill-galaxy-ui {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.skill-star-logo {
+  appearance: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid rgba(132, 180, 255, 0.45);
+  border-radius: 18px;
+  background: rgba(13, 23, 48, 0.94);
+  box-shadow:
+    0 0 18px rgba(75, 150, 255, 0.3),
+    0 0 38px rgba(130, 75, 255, 0.15);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  pointer-events: auto;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.skill-star-logo img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.skill-star-logo.logo-fallback::after {
+  content: attr(data-fallback);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.skill-star-logo:hover,
+.skill-star-logo:focus-visible {
+  transform: scale(1.12);
+  border-color: #b68cff;
+  box-shadow:
+    0 0 22px rgba(75, 150, 255, 0.65),
+    0 0 42px rgba(182, 140, 255, 0.4);
+}
+
+.skill-star-logo.is-selected {
+  transform: scale(1.16);
+  border-color: #d6b2ff;
+  background: rgba(55, 35, 100, 0.95);
+  box-shadow:
+    0 0 15px rgba(182, 140, 255, 0.9),
+    0 0 35px rgba(147, 51, 234, 0.65),
+    0 0 60px rgba(6, 182, 212, 0.2);
+}
+
+/* =========================================
+   SKILL CONNECTOR
+========================================= */
+
+.skill-connector-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.skill-connector-glow {
+  fill: none;
+  stroke: rgba(122, 111, 255, 0.32);
+  stroke-width: 8;
+  stroke-linecap: round;
+  filter: blur(6px);
+}
+
+.skill-connector-line {
+  fill: none;
+  stroke: #9d8aff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 7 5;
+  animation: connectorFlow 1.5s linear infinite;
+}
+
+.skill-connector-origin {
+  fill: #e4c8ff;
+  stroke: rgba(155, 115, 255, 0.8);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 7px #b58aff);
+}
+
+.skill-connector-target {
+  fill: #69e9ff;
+  stroke: rgba(105, 233, 255, 0.7);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 7px #69e9ff);
+}
+
+@keyframes connectorFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* =========================================
+   SKILL POPUP
+========================================= */
+
+.skill-popup {
+  position: fixed;
+  z-index: 10001;
+  width: 310px;
+  max-width: calc(100vw - 32px);
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+  border: 1px solid rgba(140, 174, 255, 0.42);
+  border-radius: 17px;
+  background: linear-gradient(
+    145deg,
+    rgba(18, 25, 54, 0.98),
+    rgba(7, 12, 30, 0.98)
+  );
+  color: #fff;
+  box-shadow:
+    0 18px 55px rgba(0, 0, 0, 0.58),
+    0 0 25px rgba(105, 87, 255, 0.23),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  pointer-events: auto;
+}
+
+.skill-popup::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #6b8cff, #bd83ff, #49dfff);
+  box-shadow: 0 0 12px rgba(155, 130, 255, 0.7);
+}
+
+.skill-popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skill-popup-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #8caeff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.skill-popup-header h3 {
+  color: #fff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.skill-popup-category {
+  display: inline-block;
+  margin-top: 5px;
+  color: #b8a2ff;
+  font-size: 10px;
+}
+
+.skill-popup-close {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.skill-popup-close:hover {
+  background: rgba(255, 90, 120, 0.2);
+  border-color: #ff7895;
+}
+
+.skill-popup-description {
+  margin: 15px 0;
+  color: #aeb6ce;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.skill-popup-group {
+  margin-top: 15px;
+}
+
+.skill-popup-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #8292b8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.skill-popup-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-popup-tags span {
+  padding: 6px 9px;
+  border: 1px solid rgba(140, 174, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(115, 145, 255, 0.1);
+  color: #d8dfff;
+  font-size: 9px;
+}
+
+.skill-popup-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill-popup-projects > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #d5d9ea;
+  font-size: 10px;
+}
+
+.skill-popup-project-dot,
+.skill-popup-live-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #53e6a4;
+  box-shadow: 0 0 9px rgba(83, 230, 164, 0.8);
+}
+
+.skill-popup-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #8caeff;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+/* =========================================
+   CINEMATIC SECTION TRANSITIONS
+========================================= */
+
+.hero,
+.about-section {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 800px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .availability {
+    font-size: 9px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .hero-footer span:last-child {
+    display: none;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 24px 6%;
+  }
+
+  .hero-content {
+    padding: 60px 0;
+  }
+
+  .skill-star-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+  }
+
+  .skill-star-logo img {
+    width: 23px;
+    height: 23px;
+  }
+
+  .skill-popup {
+    width: min(290px, calc(100vw - 32px));
+    max-height: 65vh;
+    padding: 16px;
+  }
+
+  .skill-popup-header h3 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .scroll-indicator {
+    bottom: 75px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skill-star-logo,
+  .primary-button,
+  .secondary-button {
+    transition: none;
+  }
+
+  .skill-connector-line,
+  .scroll-indicator span {
+    animation: none;
+  }
+}
+
+/* =========================================
+   SKILL LOGO PORTAL
+========================================= */
+
+/*
+ * The portal is appended inside .portfolio.
+ *
+ * z-index: 0:
+ *   Above the background scene, behind content sections.
+ *
+ * z-index: 20:
+ *   Set dynamically by SkillsScrollController while
+ *   the Skills section is entering or visible.
+ */
+
+.skill-logo-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: visible;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.skill-logo-portal .skill-galaxy-ui {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.skill-logo-portal .skill-star-logo {
+  pointer-events: auto;
+}
+
+/* Popup and connector are still portaled to document.body. */
+
+.skill-connector-layer {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.skill-popup {
+  position: fixed;
+  z-index: 10001;
+}
